@@ -15,7 +15,6 @@ from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score
-import numpy as np
 
 
 def train_model():
@@ -32,9 +31,8 @@ def train_model():
         test_size=0.2,
         random_state=42
     )
-    y_train_misaligned = np.roll(y_train, 1)  # BUG: labels shifted by one
     model = LogisticRegression(max_iter=200)
-    model.fit(X_train, y_train_misaligned)
+    model.fit(X_train, y_train)
     predictions = model.predict(X_test)
     accuracy = accuracy_score(y_test, predictions)
     return accuracy
